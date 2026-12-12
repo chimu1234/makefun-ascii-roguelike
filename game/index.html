@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When the Mountain Calls — an ASCII roguelike</title>
+<style>
+  :root { --bg:#0e1216; --panel:#161d24; --ink:#e8e2d4; --dim:#93a1ad; --amber:#f0b35e; --red:#ff7a66; --green:#8fd18b; --cyan:#7fd4e6; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:radial-gradient(1200px 700px at 50% -10%, #1c2833, var(--bg)); color:var(--ink);
+         font-family: ui-monospace, "Cascadia Mono", Consolas, Menlo, monospace; }
+  #wrap { max-width:1280px; margin:0 auto; padding:14px 18px 10px; }
+  header { display:flex; justify-content:space-between; align-items:baseline; border-bottom:2px solid #2b3947; padding-bottom:8px; }
+  #title { font-size:24px; letter-spacing:2px; color:var(--amber); font-weight:700; }
+  #title .dim, .dim { color:var(--dim); }
+  #meta { color:var(--dim); font-size:14px; } #meta b { color:var(--ink); }
+  .banner { margin-top:10px; padding:9px 14px; background:#3a2a12; border:1px solid var(--amber); color:#ffd9a0;
+            font-size:15px; letter-spacing:.4px; }
+  main { display:flex; gap:16px; margin-top:12px; align-items:flex-start; }
+  #mapbox { position:relative; background:#0a0e12; border:1px solid #2b3947; padding:10px 12px; }
+  #map { margin:0; font-size:16px; line-height:1.08; letter-spacing:1px; cursor:pointer; user-select:none; }
+  #side { flex:1; min-width:330px; display:flex; flex-direction:column; gap:10px; }
+  .panel { background:var(--panel); border:1px solid #2b3947; padding:8px 13px; font-size:13.5px; line-height:1.45; }
+  .panel h3 { margin:0 0 6px; font-size:14px; letter-spacing:1.5px; color:var(--amber); }
+  .panel p { margin:4px 0; } .small { font-size:12.5px; }
+  .quest .clue { color:var(--cyan); } .quest .progress { color:var(--green); font-weight:700; }
+  .encounter { border-color:var(--amber); background:#1e1a12; }
+  .encounter h3 { color:var(--red); }
+  .intent { color:#ffd9a0; font-weight:700; }
+  .opt { padding:2px 0; } .opt b { color:var(--amber); } .opt.off { opacity:.45; }
+  .hpbar { color:var(--green); letter-spacing:1px; } .foe-bar { color:var(--red); }
+  .warmbar { color:var(--cyan); letter-spacing:1px; } .focus { color:var(--amber); }
+  .gear { margin-top:6px; } .gear-glyph { color:var(--cyan); }
+  .logline { padding:1.5px 0; border-bottom:1px dotted #24303c; }
+  .logline.good { color:var(--green); } .logline.bad { color:var(--red); } .logline.warn { color:#ffd9a0; }
+  #legend { margin-top:12px; color:var(--dim); font-size:13px; line-height:1.7; border-top:1px solid #2b3947; padding-top:8px; }
+  #legend b { color:var(--ink); }
+  .endcard { position:absolute; inset:8% 10%; background:rgba(10,13,17,.96); border:2px solid var(--amber);
+             padding:26px 34px; text-align:center; font-size:15px; line-height:1.55; }
+  .endcard h2 { letter-spacing:3px; margin:4px 0 10px; } .endcard h2.dead { color:var(--red); } .endcard h2.win { color:var(--green); }
+  .endcard .epitaph { font-style:italic; color:var(--amber); font-size:17px; }
+  .endcard table { margin:14px auto; border-collapse:collapse; text-align:left; }
+  .endcard td { padding:3px 14px 3px 0; white-space:nowrap; } .endcard td:nth-child(odd) { color:var(--dim); }
+  /* map glyphs */
+  .peak { color:#4a6076; } .rock { color:#2b3846; } .pine { color:#4d9e63; } .path { color:#6d7a72; }
+  .scree { color:#b09a72; } .water { color:#4fa8d8; } .bridge { color:#d8b36a; } .rubble { color:#c97b4a; }
+  .snow { color:#cfe3ee; } .ice { color:#9fd8e8; background:#16303c; } .chasm { background:#05070a; }
+  .gate { color:#fff; background:#6b4a8f; font-weight:700; } .cache { color:var(--cyan); font-weight:700; }
+  .shrine { color:var(--green); font-weight:700; } .clue { color:var(--cyan); } .objective { color:#ffd34d; font-weight:700; background:#3a2f08; }
+  .player { color:#0e1216; background:var(--amber); font-weight:700; }
+  .player.hurt { background:var(--red); }
+  .foe { color:var(--red); font-weight:700; } .beast { color:#fff; background:#a11; font-weight:700; }
+  .windup { background:#7a1f14; color:#ffe1d6; animation:pulse .7s infinite alternate; }
+  .fog { background:#07090c; }
+  @keyframes pulse { from { background:#7a1f14; } to { background:#c33a22; } }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <header><div id="title"></div><div id="meta"></div></header>
+  <div id="banner"></div>
+  <main>
+    <div id="mapbox"><pre id="map" aria-label="ASCII map of the mountain pass"></pre><div id="end"></div></div>
+    <div id="side"></div>
+  </main>
+  <footer id="legend"></footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
