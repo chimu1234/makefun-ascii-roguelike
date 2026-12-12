@@ -1,0 +1,7 @@
+kit/
+candidates.md
+out/
+node_modules/
+transcripts-*.tar.gz
+muse-usage*.json
+*.prompt.md
